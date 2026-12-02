@@ -615,6 +615,10 @@ class RunTest extends Common {
             cmdOpts["env"]["UNI_OS_NAME"] = UNI_OS_NAME;
         };
 
+        if (testPlatform == 'harmony' && global_uniSettings?.uni_app_x_harmony_script_engine === "JSVM") {
+            cmdOpts["env"]["UNI_APP_X_HARMONY_SCRIPT_ENGINE"] = "jsvm";
+        };
+
         // 2024/9/20 在env.js中扩展UNI_TEST_CUSTOM_ENV字段，从中读取自定义环境变量，并传递给自动化测试框架
         const _loadResult = this.loadCustomEnv(cmdOpts, this.UNI_AUTOMATOR_CONFIG)
         if (!_loadResult) {

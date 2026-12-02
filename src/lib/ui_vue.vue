@@ -82,6 +82,24 @@
                     />
                 </q-list-item>
             </q-list-view>
+            <q-view layout='hbox'>
+                <q-label text="Harmony运行引擎: " horizontal-size-policy="Fixed" style="color: rgb(64, 94, 66);"></q-label>
+                <q-radio-group layout="hbox" horizontal-size-policy="Fixed">
+                    <q-radio id="elRadioButton"
+                        text=" ArkTS"
+                        data-type="ArkTS"
+                        :checked="`${uni_app_x_harmony_script_engine == 'ArkTS'}`"
+                        accessibleName="uni_app_x_harmony_script_engine"
+                        @clicked="set_harmony_script_engine"></q-radio>
+                    <q-radio id="elRadioButton"
+                        text=" JSVM"
+                        data-type="JSVM"
+                        :checked="`${uni_app_x_harmony_script_engine == 'JSVM'}`"
+                        accessibleName="uni_app_x_harmony_script_engine"
+                        @clicked="set_harmony_script_engine"></q-radio>
+                </q-radio-group>
+                <q-view horizontal-size-policy="Expanding"></q-view>
+            </q-view>
         </q-view>
 
         <!-- <q-view layout='hbox' v-if="access == 'all'">
@@ -198,6 +216,7 @@
                 // 设置项。是否开启蒸汽模式
                 cfg_uniapp_test_vapor_mode: '',
                 uni_app_x_vapor_render_target: 'bytecode',
+                uni_app_x_harmony_script_engine: 'ArkTS',
                 is_show_vapor_mode_element: false
             }
         },
@@ -294,6 +313,14 @@
                 const data_type = e.target["data-type"];
                 if (["bytecode", "nativecode"].includes(data_type)) {
                     this.uni_app_x_vapor_render_target = data_type;
+                };
+                this.updateUi();
+            },
+
+            set_harmony_script_engine(e) {
+                const data_type = e.target["data-type"];
+                if (["ArkTS", "JSVM"].includes(data_type)) {
+                    this.uni_app_x_harmony_script_engine = data_type;
                 };
                 this.updateUi();
             },

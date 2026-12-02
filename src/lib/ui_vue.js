@@ -4,9 +4,10 @@ const os = require('os');
 
 const osName = os.platform();
 
-const { getPluginConfig, uniapp_x_is_vapor, isUniAppX } = require('../core/core.js');
+const { getPluginConfig, uniapp_x_is_vapor, isUniAppX, getHarmonyScriptEngine } = require('../core/core.js');
 const projectPath_vapor_mode_cache = {};
 const projectPath_vapor_render_target_cache = {};
+const projectPath_harmony_script_engine_cache = {};
 
 async function ui_vue(testPlatform, projectPath="") {
     // hx.vue.defineComponent('uniTest', path.resolve(__dirname, "./ui_vue.vue"), false);
@@ -63,6 +64,13 @@ async function ui_vue(testPlatform, projectPath="") {
     let is_show_vapor_ui = false;
     let cfg_uniapp_test_vapor_mode = false;
     let uni_app_x_vapor_render_target = "bytecode";
+    let uni_app_x_harmony_script_engine = "ArkTS";
+
+    if (['all', 'harmony'].includes(testPlatform) && projectPath && Object.hasOwn(projectPath_harmony_script_engine_cache, projectPath)) {
+        uni_app_x_harmony_script_engine = projectPath_harmony_script_engine_cache[projectPath];
+    } else if (['all', 'harmony'].includes(testPlatform) && projectPath) {
+        uni_app_x_harmony_script_engine = await getHarmonyScriptEngine(projectPath);
+    };
 
     if (is_uniapp_x_project && projectPath) {
         const is_vapor_project = await uniapp_x_is_vapor(projectPath);
@@ -104,6 +112,7 @@ async function ui_vue(testPlatform, projectPath="") {
                 "is_show_vapor_mode_element": is_show_vapor_ui,
                 cfg_uniapp_test_vapor_mode,
                 uni_app_x_vapor_render_target,
+                uni_app_x_harmony_script_engine,
                 h5_chrome: testPlatform == 'h5-chrome',
                 h5_firefox: testPlatform == 'h5-firefox',
                 h5_safari: testPlatform == 'h5-safari',
@@ -147,6 +156,9 @@ async function ui_vue(testPlatform, projectPath="") {
     if (projectPath && Object.hasOwn(result, "uni_app_x_vapor_render_target") && ["bytecode", "nativecode"].includes(result["uni_app_x_vapor_render_target"])) {
         projectPath_vapor_render_target_cache[projectPath] = result["uni_app_x_vapor_render_target"];
     };
+    if (['all', 'harmony'].includes(testPlatform) && projectPath && Object.hasOwn(result, "uni_app_x_harmony_script_engine") && ["ArkTS", "JSVM"].includes(result["uni_app_x_harmony_script_engine"])) {
+        projectPath_harmony_script_engine_cache[projectPath] = result["uni_app_x_harmony_script_engine"];
+    };
     // console.log("-->", result, result["selected_list"]);
 
     let uiSettings = {};
@@ -186,7 +198,7 @@ async function ui_vue(testPlatform, projectPath="") {
         selectedList.push(`h5:h5-safari`);
     };
 
-    const _cfg_keys = ['cfg_isDebug', 'cfg_isRuntimeLog', 'cfg_AutomaticModificationTestMatch', 'cfg_uniapp_test_vapor_mode', 'uni_app_x_vapor_render_target'];
+    const _cfg_keys = ['cfg_isDebug', 'cfg_isRuntimeLog', 'cfg_AutomaticModificationTestMatch', 'cfg_uniapp_test_vapor_mode', 'uni_app_x_vapor_render_target', 'uni_app_x_harmony_script_engine'];
     _cfg_keys.forEach(key => {
       if (Object.hasOwn(result, key)) {
         uiSettings[key] = result[key];

@@ -637,6 +637,21 @@ async function readUniappManifestJson(project_path, is_uniapp_cli, field) {
     return result;
 };
 
+/**
+ * @description 从manifest.json读取Harmony运行引擎
+ */
+async function getHarmonyScriptEngine(projectPath) {
+    try {
+        const is_uniapp_cli = await isUniAppCli(projectPath);
+        const harmony_manifest = await readUniappManifestJson(projectPath, is_uniapp_cli, "app-harmony");
+        const harmony_runtime = harmony_manifest?.data?.distribute?.runtime;
+        if (typeof harmony_runtime === "string" && harmony_runtime.toLowerCase() == "jsvm") {
+            return "JSVM";
+        };
+    } catch (error) {};
+    return "ArkTS";
+};
+
  /**
  * @description 获取项目是否是vapor
  */
@@ -740,6 +755,7 @@ module.exports = {
     checkCustomTestEnvironmentDependency,
     checkUtsProject,
     readUniappManifestJson,
+    getHarmonyScriptEngine,
     uniapp_x_is_vapor,
     get_ios_device_type,
     get_ios_simulator_cpu_arch,
