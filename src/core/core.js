@@ -1,6 +1,7 @@
 const hx = require('hbuilderx');
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const readline = require('readline');
 const { spawn, exec } = require('child_process');
 
@@ -198,6 +199,10 @@ function createOutputViewForHyperLinks(msg, msgLevel='info', viewID, runDir) {
                 },
                 onOpen: function() {
                     filepath = filepath.trim();
+                    if (path.extname(filepath).toLowerCase() == '.html') {
+                        hx.env.openExternal(pathToFileURL(filepath).href);
+                        return;
+                    };
                     hx.workspace.openTextDocument(filepath);
                     setTimeout(function() {
                         hx.commands.executeCommand('editor.action.format');

@@ -2,6 +2,7 @@ const hx = require('hbuilderx');
 const os = require('os');
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const process = require('process');
 
 const {
@@ -11,6 +12,7 @@ const checkNetworkStatus = require('./utils/check_network.js');
 
 const get_test_port = require("./utils/get_test_port.js");
 const compareHBuilderXVersions = require('./utils/compare_hx_versions.js');
+const generateHtmlReport = require('./utils/generate_html_report.js');
 const hxVersion = hx.env.appVersion;
 
 // 版本判断：判断是否支持safari和firefox，因为firefox和safari自动化测试仅支持3.2.10+版本
@@ -773,7 +775,13 @@ class RunTest extends Common {
         if (testResult == 'run_end') {
             // 不要改此处的文本
             if (fs.existsSync(outputFile)) {
-                createOutputViewForHyperLinks(`${consoleMsgPrefix}测试报告:${outputFile}`, 'info');
+                let htmlReportFile = generateHtmlReport(outputFile);
+                createOutputViewForHyperLinks(`${consoleMsgPrefix}JSON测试报告:${outputFile}`, 'info');
+                createOutputViewForHyperLinks(`${consoleMsgPrefix}HTML测试报告:${htmlReportFile}`, 'info');
+                // createOutputChannel(`${consoleMsgPrefix}HTML报告访问地址:${pathToFileURL(htmlReportFile).href}`, 'info');
+                createOutputViewForHyperLinks(`${consoleMsgPrefix}JSON测试报告:${outputFile}`, 'info', 'log');
+                createOutputViewForHyperLinks(`${consoleMsgPrefix}HTML测试报告:${htmlReportFile}`, 'info', 'log');
+                // createOutputChannel(`${consoleMsgPrefix}HTML报告访问地址:${pathToFileURL(htmlReportFile).href}`, 'info', 'log');
                 await this.printTestReport(consoleMsgPrefix, outputFile);
                 createOutputChannel(`${consoleMsgPrefix}测试运行结束。\n`, "success");
             } else {

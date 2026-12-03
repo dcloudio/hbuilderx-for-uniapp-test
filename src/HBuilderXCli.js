@@ -2,14 +2,16 @@ const hx = require('hbuilderx');
 const os = require('os');
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const process = require('process');
 
-const { 
+const {
     get_test_device_cpu_arch
 } = require("./core/core.js");
 
 const checkNetworkStatus = require('./utils/check_network.js');
 const get_test_port = require("./utils/get_test_port.js");
+const generateHtmlReport = require('./utils/generate_html_report.js');
 const hxVersion = hx.env.appVersion;
 
 let config = require('./core/config.js');
@@ -710,7 +712,10 @@ class RunTestForHBuilderXCli extends Common {
         if (testResult == 'run_end') {
             // 不要改此处的文本
             if (fs.existsSync(outputFile)) {
-                await this.print_cli_log(`测试报告:${outputFile}`);
+                let htmlReportFile = generateHtmlReport(outputFile);
+                await this.print_cli_log(`JSON测试报告:${outputFile}`);
+                await this.print_cli_log(`HTML测试报告:${htmlReportFile}`);
+                // await this.print_cli_log(`HTML报告访问地址:${pathToFileURL(htmlReportFile).href}`);
                 await this.printTestReport(this.consoleMsgPrefix, outputFile);
                 await this.print_cli_log(`测试运行结束。\n`);
             } else {
@@ -1049,7 +1054,7 @@ async function RunTestForHBuilderXCli_main(params, uni_platformName, deviceType=
     // await hx.cliconsole.log({ clientId: client_id, msg: `[cli参数] params: ${JSON.stringify(params)}`, status: 'Info' });
     console.error("[cli参数] clientID:", client_id);
     // await hx.cliconsole.log({ clientId: client_id, msg: `[cli参数] clientID: ${client_id}`, status: 'Info' });
-    
+
     const hx_version = hx.env.appVersion;
     const plugin_version = (await readPluginsPackageJson()).version || '';
     const welcome_msg = `欢迎使用 HBuilderX CLI uni-app (x) 自动化测试命令行工具 (${plugin_version}) ！`;
