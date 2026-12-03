@@ -1,5 +1,9 @@
 # 更新日志
 
+## 5.8.0
+* feat: 测试结束后读取JSON测试结果并自动生成HTML测试报告
+* feat: 运行测试到harmony，UI设备窗口，支持选择运行引擎（ArkTS | JSVM)
+
 ## 5.7.0
 * 调整 chrome运行选择窗口
 
