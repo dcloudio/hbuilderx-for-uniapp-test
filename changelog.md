@@ -1,5 +1,8 @@
 # 更新日志
 
+## 5.8.2
+* Harmony UNI_APP_X_TARGET_ARCHS 某些情况下，值被循环嵌套的Bug
+
 ## 5.8.1
 * Harmony 自动化测试支持通过环境变量显式传递 ArkTS 和 JSVM 运行引擎，覆盖 IDE 和 CLI 入口。
 
