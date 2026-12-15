@@ -564,8 +564,11 @@ class RunTestForHBuilderXCli extends Common {
             cmdOpts["env"]["UNI_OS_NAME"] = UNI_OS_NAME;
         };
 
-        if (testPlatform == 'harmony' && await getHarmonyScriptEngine(this.projectPath) === "JSVM") {
-            cmdOpts["env"]["UNI_APP_X_HARMONY_SCRIPT_ENGINE"] = "jsvm";
+        if (testPlatform == 'harmony') {
+            const harmonyScriptEngine = (await getHarmonyScriptEngine(this.projectPath)).toLowerCase();
+            if (['jsvm', 'arkts'].includes(harmonyScriptEngine)) {
+                cmdOpts["env"]["UNI_APP_X_HARMONY_SCRIPT_ENGINE"] = harmonyScriptEngine;
+            };
         };
 
         // 2024/9/20 在env.js中扩展UNI_TEST_CUSTOM_ENV字段，从中读取自定义环境变量，并传递给自动化测试框架

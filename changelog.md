@@ -1,5 +1,8 @@
 # 更新日志
 
+## 5.8.1
+* Harmony 自动化测试支持通过环境变量显式传递 ArkTS 和 JSVM 运行引擎，覆盖 IDE 和 CLI 入口。
+
 ## 5.8.0
 * feat: 测试结束后读取JSON测试结果并自动生成HTML测试报告
 * feat: 运行测试到harmony，UI设备窗口，支持选择运行引擎（ArkTS | JSVM)
