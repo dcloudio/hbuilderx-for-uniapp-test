@@ -733,6 +733,9 @@ async function get_test_device_cpu_arch(deviceId, test_platform="") {
         };
     } catch (error) {};
 
+    // Harmony device lists can wrap the ABI array in another array.
+    test_cpu_arch = test_cpu_arch.flat();
+
     if (test_platform == "harmony" && test_cpu_arch.length === 0) {
         const hdcPath = await getHdcPath();
         let result = await runCmdAsync(hdcPath, `-t ${deviceId} shell param get const.product.cpu.abilist `);
