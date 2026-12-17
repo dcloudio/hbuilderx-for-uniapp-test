@@ -1,5 +1,8 @@
 # 更新日志
 
+## 5.8.3
+* 修复 一些拼写错误
+
 ## 5.8.2
 * Harmony UNI_APP_X_TARGET_ARCHS 某些情况下，值被循环嵌套的Bug
 
