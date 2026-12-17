@@ -23,8 +23,8 @@ const CFG_HX_PLUGIN_DIR = path.join(hx.env.appRoot, "plugins");
 
 /**
  * @description 获取hbuilder插件地址
- * @param {*} plugin_name 
- * @returns 
+ * @param {*} plugin_name
+ * @returns
  */
 function get_hbuilder_plugin_path(plugin_name) {
     // 优先使用 hx.extensions.getExtensionInfo 返回的插件安装目录，低版本回退到 appRoot/plugins
@@ -95,8 +95,12 @@ let UTS_DEVELOPMENT_ANDROID_PATH = get_hbuilder_plugin_path("uts-development-and
 // var testReportOutPutDir = path.join(hx.env.appData, 'hbuilderx-for-uniapp-test');
 var testReportOutPutDir = path.join(CFG_DCLOUD_UNI_TEST_ENV_DIR, 'test_reports')
 
-// uni-app自动化测试依赖目录。默认为：$APPDATA_DIR/hbuilderx-for-uniapp-test-lib/node_modules
-let CFG_UNI_TEST_NODE_LIB_ROOT_DIR = path.join(CFG_DCLOUD_UNI_TEST_ENV_DIR, "hbuilderv-for-uniapp-test-lib");
+// uni-app自动化测试依赖目录。默认为：$APPDATA_DIR/hbuilder-for-uniapp-test-lib/node_modules
+let CFG_UNI_TEST_NODE_LIB_ROOT_DIR = path.join(CFG_DCLOUD_UNI_TEST_ENV_DIR, "hbuilder-for-uniapp-test-lib");
+let old_dir = path.join(CFG_DCLOUD_UNI_TEST_ENV_DIR, "hbuilderv-for-uniapp-test-lib");
+if (fs.existsSync(path.join(old_dir, 'node_modules'))) {
+    CFG_UNI_TEST_NODE_LIB_ROOT_DIR = old_dir;
+};
 
 let NODE_LIB_PATH = path.join(CFG_UNI_TEST_NODE_LIB_ROOT_DIR, "node_modules");
 let CROSS_ENV_PATH = path.join(CFG_UNI_TEST_NODE_LIB_ROOT_DIR, "node_modules/cross-env/src/bin/cross-env.js");
@@ -156,7 +160,7 @@ module.exports = {
 
     HX_PLUGINS_DISPLAYNAME_LIST,
     cfg_launcher_tools_plugin_dir,
-    
+
     cfg_launcher_plugin_dir,
     LAUNCHER_ANDROID,
     LAUNCHER_IOS_IPA,
